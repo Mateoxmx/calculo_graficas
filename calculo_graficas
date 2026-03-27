@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Área Entre Curvas - Cálculo Integral</title>
+    <!-- Tailwind CSS para el diseño y tipografía -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Plotly.js para las gráficas interactivas -->
+    <script src="https://cdn.plot.ly/plotly-2.24.1.min.js"></script>
+    <!-- MathJax para renderizar las fórmulas matemáticas -->
+    <script>
+        MathJax = {
+            tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+    <!-- Marked.js para renderizar Markdown de la IA -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <style>
+        /* Estilos personalizados simples para ocultar barra de scroll y dar estilo a las tablas */
+        body { background-color: #f8fafc; }
+        .math-container { overflow-x: auto; padding: 1rem; background: #f1f5f9; border-radius: 0.5rem; margin-top: 1rem; margin-bottom: 1rem;}
+        table { width: 100%; text-align: center; border-collapse: collapse; margin-bottom: 1rem; }
+        th, td { border: 1px solid #cbd5e1; padding: 0.5rem; }
+        th { background-color: #e2e8f0; }
+    </style>
+</head>
+<body class="text-slate-800 font-sans p-4 md:p-8 max-w-7xl mx-auto">
+
+    <header class="mb-10 text-center">
+        <h1 class="text-4xl font-extrabold text-indigo-900 mb-2">Cálculo Integral</h1>
+        <p class="text-lg text-slate-600">Área entre curvas - Ingeniería en Sistemas Computacionales</p>
+    </header>
+
+    <!-- Ejercicio 1 -->
+    <div class="bg-white rounded-xl shadow-md p-6 mb-10 border-t-4 border-indigo-500">
+        <h2 class="text-2xl font-bold text-slate-800 mb-4">Ejercicio 1</h2>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <div>
+                <p class="mb-2">Encuentra el área entre las curvas: <strong>$f(x)=x^2+1$</strong> y <strong>$g(x)=x+3$</strong> en el intervalo <strong>$[0, 2]$</strong>.</p>
+                
+                <h3 class="font-bold text-lg mt-6 mb-2 text-indigo-700">Desarrollo de la Integral</h3>
+                <p class="text-sm">En el intervalo $[0, 2]$, evaluamos un punto medio, por ejemplo $x=1$: $f(1)=2$ y $g(1)=4$. Por lo tanto, $g(x) \ge f(x)$, así que la curva superior es $g(x)$.</p>
+                <div class="math-container text-sm md:text-base">
+                    $$ A = \int_{0}^{2} [g(x) - f(x)] \,dx $$
+                    $$ A = \int_{0}^{2} [(x+3) - (x^2+1)] \,dx = \int_{0}^{2} (-x^2 + x + 2) \,dx $$
+                    $$ A = \left[ -\frac{x^3}{3} + \frac{x^2}{2} + 2x \right]_{0}^{2} $$
+                    $$ A = \left( -\frac{8}{3} + \frac{4}{2} + 4 \right) - (0) = -\frac{8}{3} + 2 + 4 = 6 - \frac{8}{3} $$
+                    $$ A = \frac{10}{3} \approx 3.33 \text{ u}^2 $$
+                </div>
+
+                <h3 class="font-bold text-lg mt-6 mb-2 text-indigo-700">Tabla de Valores</h3>
+                <table>
+                    <thead><tr><th>$x$</th><th>$f(x) = x^2+1$</th><th>$g(x) = x+3$</th></tr></thead>
+                    <tbody>
+                        <tr><td>0</td><td>1</td><td>3</td></tr>
+                        <tr><td>1</td><td>2</td><td>4</td></tr>
+                        <tr><td>2</td><td>5</td><td>5</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div>
+                <h3 class="font-bold text-lg mb-2 text-indigo-700">Gráfica</h3>
+                <div id="plot1" class="w-full h-[350px] md:h-[450px]"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Ejercicio 2 -->
+    <div class="bg-white rounded-xl shadow-md p-6 mb-10 border-t-4 border-emerald-500">
+        <h2 class="text-2xl font-bold text-slate-800 mb-4">Ejercicio 2</h2>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <div>
+                <p class="mb-2">Encuentra el área entre las curvas: <strong>$f(x)=x^2-2x+4$</strong> y <strong>$g(x)=2$</strong> en el intervalo <strong>$[1, 3]$</strong>.</p>
+                
+                <h3 class="font-bold text-lg mt-6 mb-2 text-emerald-700">Desarrollo de la Integral</h3>
+                <p class="text-sm">Al evaluar en $x=2$: $f(2) = 4 - 4 + 4 = 4$, y $g(2) = 2$. Vemos que $f(x) > g(x)$, así que $f(x)$ es la superior.</p>
+                <div class="math-container text-sm md:text-base">
+                    $$ A = \int_{1}^{3} [f(x) - g(x)] \,dx $$
+                    $$ A = \int_{1}^{3} [(x^2-2x+4) - 2] \,dx = \int_{1}^{3} (x^2-2x+2) \,dx $$
+                    $$ A = \left[ \frac{x^3}{3} - x^2 + 2x \right]_{1}^{3} $$
+                    $$ A = \left( \frac{27}{3} - 9 + 6 \right) - \left( \frac{1}{3} - 1 + 2 \right) $$
+                    $$ A = (9 - 9 + 6) - \left( \frac{1}{3} + 1 \right) = 6 - \frac{4}{3} = \frac{14}{3} \approx 4.67 \text{ u}^2 $$
+                </div>
+
+                <h3 class="font-bold text-lg mt-6 mb-2 text-emerald-700">Tabla de Valores</h3>
+                <table>
+                    <thead><tr><th>$x$</th><th>$f(x) = x^2-2x+4$</th><th>$g(x) = 2$</th></tr></thead>
+                    <tbody>
+                        <tr><td>1</td><td>3</td><td>2</td></tr>
+                        <tr><td>2</td><td>4</td><td>2</td></tr>
+                        <tr><td>3</td><td>7</td><td>2</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div>
+                <h3 class="font-bold text-lg mb-2 text-emerald-700">Gráfica</h3>
+                <div id="plot2" class="w-full h-[350px] md:h-[450px]"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Ejercicio 3 -->
+    <div class="bg-white rounded-xl shadow-md p-6 mb-10 border-t-4 border-amber-500">
+        <h2 class="text-2xl font-bold text-slate-800 mb-4">Ejercicio 3</h2>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <div>
+                <p class="mb-2">Calcula el área entre: <strong>$f(x)=x^2$</strong> y <strong>$g(x)=4x$</strong> en el intervalo <strong>$[0, 4]$</strong>.</p>
+                
+                <h3 class="font-bold text-lg mt-6 mb-2 text-amber-700">Desarrollo de la Integral</h3>
+                <p class="text-sm">En $x=2$: $f(2)=4$ y $g(2)=8$. Por lo tanto, $g(x) \ge f(x)$, la curva superior es $g(x)$.</p>
+                <div class="math-container text-sm md:text-base">
+                    $$ A = \int_{0}^{4} [g(x) - f(x)] \,dx = \int_{0}^{4} (4x - x^2) \,dx $$
+                    $$ A = \left[ 2x^2 - \frac{x^3}{3} \right]_{0}^{4} $$
+                    $$ A = \left( 2(16) - \frac{64}{3} \right) - (0) $$
+                    $$ A = 32 - \frac{64}{3} = \frac{96 - 64}{3} = \frac{32}{3} \approx 10.67 \text{ u}^2 $$
+                </div>
+
+                <h3 class="font-bold text-lg mt-6 mb-2 text-amber-700">Tabla de Valores</h3>
+                <table>
+                    <thead><tr><th>$x$</th><th>$f(x) = x^2$</th><th>$g(x) = 4x$</th></tr></thead>
+                    <tbody>
+                        <tr><td>0</td><td>0</td><td>0</td></tr>
+                        <tr><td>1</td><td>1</td><td>4</td></tr>
+                        <tr><td>2</td><td>4</td><td>8</td></tr>
+                        <tr><td>3</td><td>9</td><td>12</td></tr>
+                        <tr><td>4</td><td>16</td><td>16</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div>
+                <h3 class="font-bold text-lg mb-2 text-amber-700">Gráfica</h3>
+                <div id="plot3" class="w-full h-[350px] md:h-[450px]"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Ejercicio 4 -->
+    <div class="bg-white rounded-xl shadow-md p-6 mb-10 border-t-4 border-rose-500">
+        <h2 class="text-2xl font-bold text-slate-800 mb-4">Ejercicio 4</h2>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <div>
+                <p class="mb-2">Encuentra el área entre: <strong>$f(x)=x^2+2$</strong> y <strong>$g(x)=2x+1$</strong> en el intervalo <strong>$[0, 3]$</strong>.</p>
+                
+                <h3 class="font-bold text-lg mt-6 mb-2 text-rose-700">Desarrollo de la Integral</h3>
+                <p class="text-sm">Evaluando en $x=1$: $f(1)=3$ y $g(1)=3$. En $x=2$: $f(2)=6$ y $g(2)=5$. Vemos que $f(x) \ge g(x)$, la curva superior es $f(x)$.</p>
+                <div class="math-container text-sm md:text-base">
+                    $$ A = \int_{0}^{3} [f(x) - g(x)] \,dx $$
+                    $$ A = \int_{0}^{3} [(x^2+2) - (2x+1)] \,dx = \int_{0}^{3} (x^2 - 2x + 1) \,dx $$
+                    $$ A = \left[ \frac{x^3}{3} - x^2 + x \right]_{0}^{3} $$
+                    $$ A = \left( \frac{27}{3} - 9 + 3 \right) - (0) $$
+                    $$ A = 9 - 9 + 3 = 3 \text{ u}^2 $$
+                </div>
+
+                <h3 class="font-bold text-lg mt-6 mb-2 text-rose-700">Tabla de Valores</h3>
+                <table>
+                    <thead><tr><th>$x$</th><th>$f(x) = x^2+2$</th><th>$g(x) = 2x+1$</th></tr></thead>
+                    <tbody>
+                        <tr><td>0</td><td>2</td><td>1</td></tr>
+                        <tr><td>1</td><td>3</td><td>3</td></tr>
+                        <tr><td>2</td><td>6</td><td>5</td></tr>
+                        <tr><td>3</td><td>11</td><td>7</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div>
+                <h3 class="font-bold text-lg mb-2 text-rose-700">Gráfica</h3>
+                <div id="plot4" class="w-full h-[350px] md:h-[450px]"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Ejercicio 5 -->
+    <div class="bg-white rounded-xl shadow-md p-6 mb-10 border-t-4 border-cyan-500">
+        <h2 class="text-2xl font-bold text-slate-800 mb-4">Ejercicio 5</h2>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <div>
+                <p class="mb-2">Calcula el área entre: <strong>$f(x)=x^2-x+1$</strong> y <strong>$g(x)=x+1$</strong> en el intervalo <strong>$[0, 2]$</strong>.</p>
+                
+                <h3 class="font-bold text-lg mt-6 mb-2 text-cyan-700">Desarrollo de la Integral</h3>
+                <p class="text-sm">Evaluando en un punto intermedio $x=1$: $f(1)=1$ y $g(1)=2$. Por lo tanto, $g(x) \ge f(x)$, la curva superior es $g(x)$.</p>
+                <div class="math-container text-sm md:text-base">
+                    $$ A = \int_{0}^{2} [g(x) - f(x)] \,dx $$
+                    $$ A = \int_{0}^{2} [(x+1) - (x^2-x+1)] \,dx = \int_{0}^{2} (-x^2 + 2x) \,dx $$
+                    $$ A = \left[ -\frac{x^3}{3} + x^2 \right]_{0}^{2} $$
+                    $$ A = \left( -\frac{8}{3} + 4 \right) - (0) $$
+                    $$ A = \frac{-8 + 12}{3} = \frac{4}{3} \approx 1.33 \text{ u}^2 $$
+                </div>
+
+                <h3 class="font-bold text-lg mt-6 mb-2 text-cyan-700">Tabla de Valores</h3>
+                <table>
+                    <thead><tr><th>$x$</th><th>$f(x) = x^2-x+1$</th><th>$g(x) = x+1$</th></tr></thead>
+                    <tbody>
+                        <tr><td>0</td><td>1</td><td>1</td></tr>
+                        <tr><td>1</td><td>1</td><td>2</td></tr>
+                        <tr><td>2</td><td>3</td><td>3</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div>
+                <h3 class="font-bold text-lg mb-2 text-cyan-700">Gráfica</h3>
+                <div id="plot5" class="w-full h-[350px] md:h-[450px]"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Ejercicio 6 -->
+    <div class="bg-white rounded-xl shadow-md p-6 mb-10 border-t-4 border-purple-500">
+        <h2 class="text-2xl font-bold text-slate-800 mb-4">Ejercicio 6</h2>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <div>
+                <p class="mb-2">Encuentra el área entre: <strong>$f(x)=x^2-4x+5$</strong> y <strong>$g(x)=1$</strong> en el intervalo <strong>$[1, 4]$</strong>.</p>
+                
+                <h3 class="font-bold text-lg mt-6 mb-2 text-purple-700">Desarrollo de la Integral</h3>
+                <p class="text-sm">En $x=2$: $f(2) = 4 - 8 + 5 = 1$. Dado que el vértice de la parábola es (2,1), para todo $x$ en $[1,4]$, $f(x) \ge g(x)$. La curva superior es $f(x)$.</p>
+                <div class="math-container text-sm md:text-base">
+                    $$ A = \int_{1}^{4} [f(x) - g(x)] \,dx $$
+                    $$ A = \int_{1}^{4} [(x^2-4x+5) - 1] \,dx = \int_{1}^{4} (x^2-4x+4) \,dx $$
+                    $$ A = \left[ \frac{x^3}{3} - 2x^2 + 4x \right]_{1}^{4} $$
+                    $$ A = \left( \frac{64}{3} - 32 + 16 \right) - \left( \frac{1}{3} - 2 + 4 \right) $$
+                    $$ A = \left( \frac{64}{3} - 16 \right) - \left( \frac{1}{3} + 2 \right) = \frac{64}{3} - \frac{48}{3} - \frac{1}{3} - \frac{6}{3} $$
+                    $$ A = \frac{9}{3} = 3 \text{ u}^2 $$
+                </div>
+
+                <h3 class="font-bold text-lg mt-6 mb-2 text-purple-700">Tabla de Valores</h3>
+                <table>
+                    <thead><tr><th>$x$</th><th>$f(x) = x^2-4x+5$</th><th>$g(x) = 1$</th></tr></thead>
+                    <tbody>
+                        <tr><td>1</td><td>2</td><td>1</td></tr>
+                        <tr><td>2</td><td>1</td><td>1</td></tr>
+                        <tr><td>3</td><td>2</td><td>1</td></tr>
+                        <tr><td>4</td><td>5</td><td>1</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div>
+                <h3 class="font-bold text-lg mb-2 text-purple-700">Gráfica</h3>
+                <div id="plot6" class="w-full h-[350px] md:h-[450px]"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Función genérica para dibujar las gráficas y rellenar el área
+            function plotArea(divId, f_func, g_func, a, b, nameF, nameG, colorF, colorG) {
+                let x_full = [], y_f_full = [], y_g_full = [];
+                let x_area = [], y_f_area = [], y_g_area = [];
+                
+                // Extender un poco la gráfica para visualizar mejor las líneas fuera del área de interés
+                let padding = (b - a) * 0.2; 
+                let start = a - padding;
+                let end = b + padding;
+                let step = 0.05;
+
+                // Generar puntos para las líneas completas
+                for (let i = Math.floor(start/step); i <= Math.ceil(end/step); i++) {
+                    let x = i * step;
+                    x_full.push(x);
+                    y_f_full.push(f_func(x));
+                    y_g_full.push(g_func(x));
+                }
+
+                // Generar puntos EXCLUSIVAMENTE para el área a rellenar
+                for (let i = Math.floor(a/step); i <= Math.ceil(b/step); i++) {
+                    let x = i * step;
+                    x_area.push(x);
+                    y_f_area.push(f_func(x));
+                    y_g_area.push(g_func(x));
+                }
+
+                // Trazos para las funciones
+                let traceF = { x: x_full, y: y_f_full, type: 'scatter', mode: 'lines', name: nameF, line: {color: colorF, width: 2} };
+                let traceG = { x: x_full, y: y_g_full, type: 'scatter', mode: 'lines', name: nameG, line: {color: colorG, width: 2} };
+
+                // Trazos invisibles que sirven para el relleno ("tonexty" rellena hasta el trazo anterior)
+                let traceAreaG = { x: x_area, y: y_g_area, type: 'scatter', mode: 'lines', line: {width: 0}, showlegend: false, hoverinfo: 'skip' };
+                let traceAreaF = { 
+                    x: x_area, y: y_f_area, 
+                    type: 'scatter', mode: 'lines', 
+                    fill: 'tonexty', fillcolor: 'rgba(99, 102, 241, 0.25)', // Color del sombreado
+                    line: {width: 0}, showlegend: true, name: 'Área' 
+                };
+
+                let data = [traceF, traceG, traceAreaG, traceAreaF];
+
+                let layout = {
+                    margin: { t: 20, b: 40, l: 40, r: 20 },
+                    xaxis: { title: 'Eje X', zeroline: true, zerolinecolor: '#cbd5e1' },
+                    yaxis: { title: 'Eje Y', zeroline: true, zerolinecolor: '#cbd5e1' },
+                    legend: { orientation: 'h', y: -0.2 },
+                    hovermode: 'x unified'
+                };
+
+                Plotly.newPlot(divId, data, layout, {responsive: true, displayModeBar: false});
+            }
+
+            // Llamadas a la función para renderizar cada gráfica individualmente
+            plotArea('plot1', x => Math.pow(x, 2) + 1, x => x + 3, 0, 2, 'f(x)=x²+1', 'g(x)=x+3', '#ef4444', '#3b82f6');
+            plotArea('plot2', x => Math.pow(x, 2) - 2*x + 4, x => 2, 1, 3, 'f(x)=x²-2x+4', 'g(x)=2', '#ef4444', '#3b82f6');
+            plotArea('plot3', x => Math.pow(x, 2), x => 4*x, 0, 4, 'f(x)=x²', 'g(x)=4x', '#ef4444', '#3b82f6');
+            plotArea('plot4', x => Math.pow(x, 2) + 2, x => 2*x + 1, 0, 3, 'f(x)=x²+2', 'g(x)=2x+1', '#ef4444', '#3b82f6');
+            plotArea('plot5', x => Math.pow(x, 2) - x + 1, x => x + 1, 0, 2, 'f(x)=x²-x+1', 'g(x)=x+1', '#ef4444', '#3b82f6');
+            plotArea('plot6', x => Math.pow(x, 2) - 4*x + 5, x => 1, 1, 4, 'f(x)=x²-4x+5', 'g(x)=1', '#ef4444', '#3b82f6');
+        });
+    </script>
+
+    <!-- UI del Tutor IA (Gemini API) -->
+    <div id="ai-chat-widget" class="fixed bottom-6 right-6 z-50 flex flex-col items-end">
+        <div id="ai-chat-box" class="hidden w-80 md:w-[28rem] bg-white rounded-xl shadow-2xl border border-indigo-200 mb-4 overflow-hidden flex-col h-[500px]">
+            <div class="bg-indigo-600 text-white p-4 font-bold flex justify-between items-center shadow-md">
+                <span>✨ Tutor IA de Cálculo</span>
+                <button onclick="toggleChat()" class="text-white hover:text-indigo-200 text-2xl leading-none">&times;</button>
+            </div>
+            <div id="ai-messages" class="flex-1 p-4 overflow-y-auto bg-slate-50 flex flex-col gap-4 text-sm">
+                <div class="bg-indigo-100 p-3 rounded-xl rounded-tl-none self-start w-[90%] text-slate-800 shadow-sm">
+                    ¡Hola! Soy tu tutor de IA impulsado por <strong>Gemini</strong>. ¿Tienes alguna duda con el proceso de integración, las funciones, o las gráficas de estos ejercicios?
+                </div>
+            </div>
+            <div class="p-3 border-t bg-white flex gap-2">
+                <input type="text" id="ai-user-input" placeholder="Pregunta sobre cálculo..." class="flex-1 p-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-400" onkeypress="if(event.key === 'Enter') sendAIMessage()">
+                <button onclick="sendAIMessage()" class="bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700 transition font-bold" title="Enviar consulta">✨</button>
+            </div>
+        </div>
+        <button onclick="toggleChat()" class="bg-gradient-to-r from-indigo-500 to-purple-600 text-white w-14 h-14 rounded-full shadow-lg flex items-center justify-center text-2xl hover:scale-105 transition transform focus:outline-none focus:ring-4 focus:ring-indigo-300 border-2 border-white">
+            ✨
+        </button>
+    </div>
+
+    <script>
+        const apiKey = ""; // La API key será inyectada automáticamente en el entorno
+        let messageCounter = 0;
+
+        function toggleChat() {
+            const chatBox = document.getElementById('ai-chat-box');
+            chatBox.classList.toggle('hidden');
+            chatBox.classList.toggle('flex');
+            if(!chatBox.classList.contains('hidden')) {
+                document.getElementById('ai-user-input').focus();
+            }
+        }
+
+        function appendMessage(text, sender, isLoading = false) {
+            const messagesContainer = document.getElementById('ai-messages');
+            const msgDiv = document.createElement('div');
+            const id = 'msg-' + messageCounter++;
+            msgDiv.id = id;
+            
+            if (sender === 'user') {
+                msgDiv.className = 'bg-slate-700 text-white p-3 rounded-xl rounded-tr-none self-end max-w-[90%] shadow-sm';
+                msgDiv.textContent = text;
+            } else {
+                msgDiv.className = 'bg-indigo-100 p-3 rounded-xl rounded-tl-none self-start w-[95%] text-slate-800 shadow-sm overflow-x-auto';
+                if (isLoading) {
+                    msgDiv.innerHTML = `<span class="animate-pulse">${text}</span>`;
+                } else {
+                    msgDiv.innerHTML = marked.parse(text);
+                }
+            }
+            
+            messagesContainer.appendChild(msgDiv);
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+            return id;
+        }
+
+        function updateMessage(id, text) {
+            const msgDiv = document.getElementById(id);
+            if (msgDiv) {
+                msgDiv.innerHTML = marked.parse(text);
+                // Procesar las fórmulas matemáticas con MathJax tras inyectar el texto
+                if (window.MathJax) {
+                    MathJax.typesetPromise([msgDiv]).then(() => {
+                        const messagesContainer = document.getElementById('ai-messages');
+                        messagesContainer.scrollTop = messagesContainer.scrollHeight;
+                    });
+                }
+            }
+        }
+
+        async function callGemini(userMessage) {
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+            // Le damos contexto a la IA de lo que trata nuestra página
+            const systemInstruction = "Eres un tutor experto en cálculo integral para estudiantes de ingeniería. El usuario está viendo una página web interactiva con 6 ejercicios resueltos sobre 'Área entre curvas' (ej: f(x)=x^2+1 y g(x)=x+3). Eres amable, conciso y pedagógico. Si el usuario hace una pregunta, respóndela explicando paso a paso la lógica analítica. IMPORTANTE: Usa sintaxis de Markdown para el formato, y usa LaTeX encerrado en un signo de dólar ($) para expresiones en línea o dos signos de dólar ($$) para bloques de ecuaciones.";
+
+            const payload = {
+                contents: [{ parts: [{ text: userMessage }] }],
+                systemInstruction: { parts: [{ text: systemInstruction }] }
+            };
+
+            const sleep = ms => new Promise(r => setTimeout(r, ms));
+            let delay = 1000;
+
+            // Manejo de reintentos (Backoff exponencial)
+            for (let i = 0; i < 5; i++) {
+                try {
+                    const response = await fetch(url, {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify(payload)
+                    });
+                    if (!response.ok) throw new Error(`Error HTTP: ${response.status}`);
+                    const data = await response.json();
+                    return data.candidates[0].content.parts[0].text;
+                } catch (error) {
+                    if (i === 4) return "Lo siento, hubo un problema de conexión. Por favor, intenta preguntar de nuevo en un momento.";
+                    await sleep(delay);
+                    delay *= 2;
+                }
+            }
+        }
+
+        async function sendAIMessage() {
+            const inputEl = document.getElementById('ai-user-input');
+            const text = inputEl.value.trim();
+            if(!text) return;
+
+            inputEl.value = '';
+            appendMessage(text, 'user');
+            
+            const loadingId = appendMessage('✨ Analizando la consulta matemática...', 'ai', true);
+            
+            // Llamada asíncrona a la API de Gemini
+            const responseText = await callGemini(text);
+            
+            updateMessage(loadingId, responseText);
+        }
+    </script>
+</body>
+</html>
